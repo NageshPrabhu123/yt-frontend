@@ -1,0 +1,331 @@
+/* =====================
+   CSS Variables
+   ===================== */
+:root {
+  --bg: #111;           /* 👈 CHANGE THIS VALUE TO SET BODY BACKGROUND COLOR */
+  --surface: #1a1a1a;
+  --surface2: #222;
+  --header-bg: #0f0f0f;
+  --accent: #ff0000;
+  --text: #f1f1f1;
+  --text-muted: #aaa;
+  --radius: 8px;
+  --header-height: 56px;
+}
+
+/* =====================
+   Reset & Base
+   ===================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =====================
+   Header
+   ===================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-wrap {
+  flex: 1;
+  max-width: 600px;
+  position: relative;
+}
+
+input {
+  width: 100%;
+  padding: 8px 14px;
+  font-size: 15px;
+  background: var(--surface2);
+  border: 1px solid #333;
+  border-radius: 20px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus {
+  border-color: #555;
+}
+
+#suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface2);
+  border: 1px solid #333;
+  border-radius: var(--radius);
+  overflow: hidden;
+  z-index: 200;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+#suggestions div {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+#suggestions div:hover {
+  background: #333;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+nav a {
+  font-size: 14px;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+
+nav a:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.header-right h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* =====================
+   Main & Layout
+   ===================== */
+main {
+  padding: 16px;
+}
+
+/* =====================
+   Video Grid
+   ===================== */
+.videos {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr; /* mobile default */
+}
+
+/* Fixed media queries — ordered from smallest to largest */
+@media (min-width: 480px) {
+  .videos { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .videos { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .videos { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1280px) {
+  .videos { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* =====================
+   Video Card
+   ===================== */
+.video {
+  cursor: pointer;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.video:hover {
+  transform: translateY(-3px);
+  background: var(--surface2);
+}
+
+.thumb-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #1e1e1e;
+  overflow: hidden;
+}
+
+.thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-info {
+  padding: 8px 10px 10px;
+}
+
+.video-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.video-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* =====================
+   Watch Page
+   ===================== */
+.watch-main {
+  padding: 0;
+}
+
+.player-wrap {
+  width: 100%;
+  background: #000;
+}
+
+iframe {
+  width: 100%;
+  height: 56vw;
+  max-height: 85vh;
+  border: none;
+  display: block;
+}
+
+.video-details {
+  padding: 16px;
+}
+
+.video-details h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.video-details p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* =====================
+   Channel Page
+   ===================== */
+.channel-header {
+  padding: 20px 0 16px;
+  border-bottom: 1px solid #222;
+  margin-bottom: 16px;
+}
+
+.channel-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* =====================
+   Button
+   ===================== */
+button {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid #333;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  background: #333;
+  border-color: #444;
+}
+
+/* =====================
+   Loading State
+   ===================== */
+.loading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+  color: var(--text-muted);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #333;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.page-loader {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* =====================
+   Empty / Error States
+   ===================== */
+.empty-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
